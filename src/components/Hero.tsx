@@ -2,18 +2,21 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import hero from '../data/hero.json';
-import HeroInteractiveBackground from './HeroInteractiveBackground';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const HERO_MOBILE_IMAGES = [
   '/Madhann.jpeg',
+  '/Pastel Anime Portrait of a Young Man.png',
 ];
+
+const HERO_DESKTOP_IMAGE = '/Desktop.jpg';
 
 export default function Hero({ started = false }: { started?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const chevronRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const desktopImageParallaxRef = useRef<HTMLDivElement>(null);
   const hasGlitchedRef = useRef(false);
   const [play, setPlay] = useState(false);
   const [entranceDone, setEntranceDone] = useState(false);
@@ -26,6 +29,50 @@ export default function Hero({ started = false }: { started?: boolean }) {
       setActiveImgIndex((prev) => (prev + 1) % HERO_MOBILE_IMAGES.length);
     }, 5000);
     return () => clearInterval(timer);
+  }, []);
+
+  // Interactive 3D mouse parallax for desktop backdrop
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const section = sectionRef.current;
+    const parallaxEl = desktopImageParallaxRef.current;
+    if (!section || !parallaxEl) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let animId: number;
+
+    const onMouseMove = (e: MouseEvent) => {
+      const rect = section.getBoundingClientRect();
+      const normX = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
+      const normY = (e.clientY - rect.top) / rect.height - 0.5; // -0.5 to 0.5
+      targetX = normX * 22;
+      targetY = normY * 12;
+    };
+
+    const onMouseLeave = () => {
+      targetX = 0;
+      targetY = 0;
+    };
+
+    const update = () => {
+      animId = requestAnimationFrame(update);
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+      parallaxEl.style.transform = `scale(1.05) translate3d(${currentX}px, ${currentY}px, 0) rotateY(${currentX * 0.1}deg) rotateX(${-currentY * 0.1}deg)`;
+    };
+
+    section.addEventListener('mousemove', onMouseMove, { passive: true });
+    section.addEventListener('mouseleave', onMouseLeave, { passive: true });
+    update();
+
+    return () => {
+      cancelAnimationFrame(animId);
+      section.removeEventListener('mousemove', onMouseMove);
+      section.removeEventListener('mouseleave', onMouseLeave);
+    };
   }, []);
 
   const { name, role, location } = hero;
@@ -111,12 +158,39 @@ export default function Hero({ started = false }: { started?: boolean }) {
         />
       </div>
 
-      {/* Desktop Interactive Animated Background */}
+      {/* Desktop Translucent Monitor Setup Backdrop (with smooth 3D mouse parallax) */}
       <div
-        className="hidden md:block absolute inset-0 z-0 pointer-events-none overflow-hidden"
+        className="hidden md:block absolute inset-0 z-0 pointer-events-none overflow-hidden select-none"
         aria-hidden="true"
+        style={{ perspective: 1200 }}
       >
-        <HeroInteractiveBackground sectionRef={sectionRef} started={started} />
+        <div
+          ref={desktopImageParallaxRef}
+          className="w-full h-full relative will-change-transform"
+        >
+          <img
+            src={HERO_DESKTOP_IMAGE}
+            alt=""
+            className={`absolute inset-0 w-full h-full object-cover object-[50%_35%] select-none pointer-events-none transition-opacity duration-1000 ease-out ${
+              started
+                ? 'opacity-85 [html[data-theme="light"]_&]:opacity-45'
+                : 'opacity-0'
+            }`}
+            style={{
+              maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0.3) 78%, transparent 98%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0.3) 78%, transparent 98%)',
+            }}
+          />
+        </div>
+
+        {/* Soft bottom vignette to ensure typography contrast */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[var(--bg-base)] via-[var(--bg-base)]/80 to-transparent"
+        />
+        {/* Soft top vignette for navigation bar readability */}
+        <div
+          className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[var(--bg-base)]/80 to-transparent"
+        />
       </div>
 
       <div className="hero-text-scrim hidden md:block" aria-hidden="true" />
