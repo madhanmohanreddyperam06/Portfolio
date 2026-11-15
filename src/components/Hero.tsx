@@ -89,7 +89,7 @@ export default function Hero({ started = false }: { started?: boolean }) {
         aria-hidden="true"
       >
         <img
-          src="/Mobile_Dark.png"
+          src="/Mobile_Dark_Mobile.png"
           alt=""
           loading="eager"
           fetchPriority="high"
