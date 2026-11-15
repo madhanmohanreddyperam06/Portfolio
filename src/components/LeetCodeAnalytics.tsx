@@ -312,7 +312,7 @@ export default function LeetCodeAnalytics() {
               {/* Hard Line */}
               <div className="flex items-center justify-between py-3">
                 <div className="flex items-center gap-3">
-                  <span className="w-3 h-3 rounded-full" style={{ backgroundColor: '#DC143C' }} />
+                  <span className="w-3 h-3 rounded-full" style={{ backgroundColor: 'var(--accent)' }} />
                   <span className="text-sm font-semibold text-[var(--text-primary)]">Hard</span>
                 </div>
                 <div className="flex items-center gap-3">
@@ -323,7 +323,7 @@ export default function LeetCodeAnalytics() {
                     <div
                       className="h-full rounded-full transition-all duration-700"
                       style={{ 
-                        backgroundColor: '#DC143C',
+                        backgroundColor: 'var(--accent)',
                         width: `${Math.max((data.hardSolved / data.totalHard) * 100, 0)}%`
                       }}
                     />

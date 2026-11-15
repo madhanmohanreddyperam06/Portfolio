@@ -90,8 +90,8 @@ export default function PdfModal({ pdf, onClose }: PdfModalProps) {
         <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-[var(--border)] bg-[var(--bg-base)] shrink-0">
           <div className="min-w-0 pr-2">
             <div className="flex items-center gap-2 mb-0.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DC143C] animate-pulse" />
-              <span className="text-[10px] uppercase tracking-widest text-[#DC143C] font-mono font-medium truncate">
+              <span className="w-1.5 h-1.5 rounded-full bg-white [html[data-theme='light']_&]:bg-black animate-pulse" />
+              <span className="text-[10px] uppercase tracking-widest text-white [html[data-theme='light']_&]:text-black font-mono font-medium truncate">
                 {badgeText} {issuerText ? `• ${issuerText}` : ''}
               </span>
             </div>
@@ -139,7 +139,7 @@ export default function PdfModal({ pdf, onClose }: PdfModalProps) {
         <div className="relative flex-1 w-full bg-[#0d0d10] overflow-hidden flex items-center justify-center">
           {isLoading && !loadError && (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0d0d10] z-10 gap-3 text-[var(--text-secondary)]">
-              <Loader2 size={28} className="animate-spin text-[#DC143C]" />
+              <Loader2 size={28} className="animate-spin text-white [html[data-theme='light']_&]:text-black" />
               <span className="text-xs font-mono tracking-wide">Loading document...</span>
             </div>
           )}
@@ -211,7 +211,7 @@ export default function PdfModal({ pdf, onClose }: PdfModalProps) {
               href={pdf.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#DC143C] [html[data-theme='light']_&]:text-black hover:underline inline-flex items-center gap-1 font-medium"
+              className="text-white [html[data-theme='light']_&]:text-black hover:underline inline-flex items-center gap-1 font-medium"
             >
               <span>Tap here to open directly</span>
               <ExternalLink size={11} />

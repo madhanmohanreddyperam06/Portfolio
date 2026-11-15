@@ -40,7 +40,8 @@ interface Shockwave {
 const PARTICLE_COUNT = 95;
 const MAX_CONNECT_DISTANCE = 135;
 const MOUSE_RADIUS = 190;
-const CRIMSON_COLOR = '220, 20, 60'; // #DC143C
+const ACCENT_COLOR_DARK = '255, 255, 255';
+const ACCENT_COLOR_LIGHT = '15, 23, 42';
 
 export default function HeroInteractiveBackground({
   sectionRef,
@@ -181,7 +182,9 @@ export default function HeroInteractiveBackground({
               p2,
               progress: 0,
               speed: 0.025 + Math.random() * 0.035,
-              color: Math.random() < 0.6 ? `rgb(${CRIMSON_COLOR})` : '#ffffff',
+              color: themeRef.current === 'dark'
+                ? (Math.random() < 0.6 ? '#ffffff' : '#a1a1aa')
+                : (Math.random() < 0.6 ? '#0f172a' : '#64748b'),
             });
           }
         }
@@ -219,6 +222,7 @@ export default function HeroInteractiveBackground({
 
       time += 0.016;
       const isDark = themeRef.current === 'dark';
+      const accentRgb = isDark ? ACCENT_COLOR_DARK : ACCENT_COLOR_LIGHT;
 
       // Smooth cursor lerp
       if (mouse.isActive) {
@@ -247,14 +251,14 @@ export default function HeroInteractiveBackground({
         );
 
         if (isDark) {
-          spotlight.addColorStop(0, `rgba(${CRIMSON_COLOR}, 0.16)`);
-          spotlight.addColorStop(0.35, `rgba(${CRIMSON_COLOR}, 0.06)`);
-          spotlight.addColorStop(0.7, 'rgba(255, 255, 255, 0.02)');
+          spotlight.addColorStop(0, `rgba(${accentRgb}, 0.08)`);
+          spotlight.addColorStop(0.35, `rgba(${accentRgb}, 0.03)`);
+          spotlight.addColorStop(0.7, 'rgba(255, 255, 255, 0.01)');
           spotlight.addColorStop(1, 'transparent');
         } else {
-          spotlight.addColorStop(0, `rgba(${CRIMSON_COLOR}, 0.12)`);
-          spotlight.addColorStop(0.4, `rgba(${CRIMSON_COLOR}, 0.04)`);
-          spotlight.addColorStop(0.75, 'rgba(15, 23, 42, 0.02)');
+          spotlight.addColorStop(0, `rgba(${accentRgb}, 0.06)`);
+          spotlight.addColorStop(0.4, `rgba(${accentRgb}, 0.02)`);
+          spotlight.addColorStop(0.75, 'rgba(15, 23, 42, 0.008)');
           spotlight.addColorStop(1, 'transparent');
         }
 
@@ -284,9 +288,7 @@ export default function HeroInteractiveBackground({
 
           if (distGridMouse < 180) {
             const glowFactor = 1 - distGridMouse / 180;
-            ctx.fillStyle = isDark
-              ? `rgba(${CRIMSON_COLOR}, ${0.12 + glowFactor * 0.3})`
-              : `rgba(${CRIMSON_COLOR}, ${0.1 + glowFactor * 0.25})`;
+            ctx.fillStyle = `rgba(${accentRgb}, ${0.1 + glowFactor * 0.25})`;
             ctx.fillRect(gx - 1, gy - 1, 2, 2);
             ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(15, 23, 42, 0.05)';
           } else if ((r + c) % 3 === 0) {
@@ -309,7 +311,7 @@ export default function HeroInteractiveBackground({
         ctx.save();
         ctx.beginPath();
         ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${CRIMSON_COLOR}, ${sw.alpha * 0.7})`;
+        ctx.strokeStyle = `rgba(${accentRgb}, ${sw.alpha * 0.7})`;
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
@@ -393,8 +395,8 @@ export default function HeroInteractiveBackground({
             ctx.lineTo(p2.x, p2.y);
 
             if (hasCrimson) {
-              const lineAlpha = (isDark ? 0.38 : 0.28) * alphaFactor;
-              ctx.strokeStyle = `rgba(${CRIMSON_COLOR}, ${lineAlpha})`;
+              const lineAlpha = (isDark ? 0.35 : 0.25) * alphaFactor;
+              ctx.strokeStyle = `rgba(${accentRgb}, ${lineAlpha})`;
             } else {
               const lineAlpha = (isDark ? 0.12 : 0.08) * alphaFactor;
               ctx.strokeStyle = isDark
@@ -427,10 +429,10 @@ export default function HeroInteractiveBackground({
           const { p, dist } = nearestNodes[k];
           const beamAlpha = (1 - dist / (MOUSE_RADIUS * 1.15)) * (isDark ? 0.6 : 0.45);
 
-          // Beam gradient from crimson cursor to node
+          // Beam gradient from cursor to node
           const beamGrad = ctx.createLinearGradient(mouse.lerpX, mouse.lerpY, p.x, p.y);
-          beamGrad.addColorStop(0, `rgba(${CRIMSON_COLOR}, ${beamAlpha * 1.2})`);
-          beamGrad.addColorStop(1, isDark ? `rgba(255, 255, 255, ${beamAlpha * 0.8})` : `rgba(15, 23, 42, ${beamAlpha * 0.7})`);
+          beamGrad.addColorStop(0, `rgba(${accentRgb}, ${beamAlpha * 1.1})`);
+          beamGrad.addColorStop(1, isDark ? `rgba(255, 255, 255, ${beamAlpha * 0.7})` : `rgba(15, 23, 42, ${beamAlpha * 0.6})`);
 
           ctx.beginPath();
           ctx.moveTo(mouse.lerpX, mouse.lerpY);
@@ -446,7 +448,7 @@ export default function HeroInteractiveBackground({
 
           ctx.beginPath();
           ctx.arc(beadX, beadY, 1.8, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${CRIMSON_COLOR}, ${beamAlpha * 1.4})`;
+          ctx.fillStyle = `rgba(${accentRgb}, ${beamAlpha * 1.3})`;
           ctx.fill();
         }
       }
@@ -459,7 +461,7 @@ export default function HeroInteractiveBackground({
           p2: randomPair[1],
           progress: 0,
           speed: 0.015 + Math.random() * 0.025,
-          color: Math.random() < 0.55 ? `rgb(${CRIMSON_COLOR})` : (isDark ? '#ffffff' : '#0f172a'),
+          color: Math.random() < 0.55 ? (isDark ? '#ffffff' : '#0f172a') : (isDark ? '#d4d4d8' : '#64748b'),
         });
       }
 
@@ -496,17 +498,17 @@ export default function HeroInteractiveBackground({
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
 
         if (p.type === 'crimson') {
-          ctx.fillStyle = `rgba(${CRIMSON_COLOR}, ${dynamicAlpha})`;
-          ctx.shadowColor = `rgba(${CRIMSON_COLOR}, 0.8)`;
+          ctx.fillStyle = `rgba(${accentRgb}, ${dynamicAlpha})`;
+          ctx.shadowColor = isDark ? 'rgba(255, 255, 255, 0.8)' : 'rgba(15, 23, 42, 0.4)';
           ctx.shadowBlur = 8;
           ctx.fill();
           ctx.shadowBlur = 0;
 
-          // Outer delicate halo for select crimson nodes
+          // Outer delicate halo for select accent nodes
           if (p.size > 2.6) {
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.size * 2.4, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(${CRIMSON_COLOR}, ${dynamicAlpha * 0.25})`;
+            ctx.strokeStyle = `rgba(${accentRgb}, ${dynamicAlpha * 0.25})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }
@@ -530,7 +532,7 @@ export default function HeroInteractiveBackground({
 
       // Top right coordinate monitor
       const hudColor = isDark ? 'rgba(255, 255, 255, 0.25)' : 'rgba(15, 23, 42, 0.35)';
-      const hudAccent = `rgba(${CRIMSON_COLOR}, 0.7)`;
+      const hudAccent = `rgba(${accentRgb}, 0.75)`;
 
       ctx.fillStyle = hudColor;
       const coordText = `SYS // X:${mouse.normalizedX.toFixed(2)} Y:${mouse.normalizedY.toFixed(2)}`;
