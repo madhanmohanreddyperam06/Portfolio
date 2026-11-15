@@ -121,15 +121,16 @@ export default function Hero({ started = false }: { started?: boolean }) {
 
       {/* Desktop Light Theme Image Template Backdrop (fits entire screen in desktop view) */}
       <div
-        className="hero-light-desktop-backdrop absolute inset-0 z-0 pointer-events-none overflow-hidden"
+        className="hero-light-desktop-backdrop absolute inset-0 z-0 pointer-events-none overflow-hidden bg-white"
         aria-hidden="true"
       >
         <img
-          src="/Light.png"
+          src="/image%20copy.png"
           alt=""
           loading="eager"
           fetchPriority="high"
-          className="w-full h-full object-cover object-bottom select-none pointer-events-none"
+          style={{ objectPosition: '68% center' }}
+          className="w-full h-full object-contain select-none pointer-events-none translate-x-6 md:translate-x-10 lg:translate-x-14 translate-y-2 md:translate-y-3"
         />
       </div>
 
@@ -211,7 +212,7 @@ export default function Hero({ started = false }: { started?: boolean }) {
                 e.preventDefault();
                 document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="font-display text-xs sm:text-sm md:text-base font-medium tracking-wide uppercase underline underline-offset-4 decoration-1 text-white hover:text-white decoration-white hover:decoration-white transition-colors duration-200 cursor-pointer whitespace-nowrap"
+              className="font-display text-xs sm:text-sm md:text-base font-medium tracking-wide uppercase underline underline-offset-4 decoration-1 text-white [html[data-theme='light']_&]:text-[#0a0a0c] hover:text-white [html[data-theme='light']_&]:hover:text-[#0a0a0c] decoration-white [html[data-theme='light']_&]:decoration-[#0a0a0c] hover:decoration-white [html[data-theme='light']_&]:hover:decoration-[#0a0a0c] transition-colors duration-200 cursor-pointer whitespace-nowrap"
             >
               LET'S TALK
             </a>
