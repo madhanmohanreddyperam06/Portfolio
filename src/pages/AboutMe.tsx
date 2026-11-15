@@ -96,7 +96,7 @@ const EDUCATION_DATA: EducationItem[] = [
     score: '8.25 / 10',
     scoreLabel: '',
     description:
-      'Pursuing an intensive Computer Science & Engineering curriculum focusing on Artificial Intelligence & Machine Learning.',
+      'Pursued an intensive Computer Science & Engineering curriculum focusing on Artificial Intelligence & Machine Learning.',
     highlights: [
       'Core Subjects: Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks',
       'Specialized in Java, Python and Relational Database Management Systems',
