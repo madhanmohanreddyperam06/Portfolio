@@ -6,71 +6,26 @@ import HeroInteractiveBackground from './HeroInteractiveBackground';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HERO_IMAGES = [
+const HERO_MOBILE_IMAGES = [
   '/Madhann.jpeg',
-  '/Pastel Anime Portrait of a Young Man.png',
 ];
 
 export default function Hero({ started = false }: { started?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const chevronRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const desktopImageParallaxRef = useRef<HTMLDivElement>(null);
   const hasGlitchedRef = useRef(false);
   const [play, setPlay] = useState(false);
   const [entranceDone, setEntranceDone] = useState(false);
   const [glitching, setGlitching] = useState(false);
   const [activeImgIndex, setActiveImgIndex] = useState(0);
 
-  // Rotate portrait backdrop every 5 seconds (mobile & desktop)
+  // Rotate mobile portrait backdrop every 5 seconds
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveImgIndex((prev) => (prev + 1) % HERO_IMAGES.length);
+      setActiveImgIndex((prev) => (prev + 1) % HERO_MOBILE_IMAGES.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
-
-  // Interactive 3D mouse parallax for desktop translucent portrait backdrop
-  useEffect(() => {
-    const section = sectionRef.current;
-    const parallaxEl = desktopImageParallaxRef.current;
-    if (!section || !parallaxEl) return;
-
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let animId: number;
-
-    const onMouseMove = (e: MouseEvent) => {
-      const rect = section.getBoundingClientRect();
-      const normX = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
-      const normY = (e.clientY - rect.top) / rect.height - 0.5; // -0.5 to 0.5
-      targetX = normX * 26;
-      targetY = normY * 16;
-    };
-
-    const onMouseLeave = () => {
-      targetX = 0;
-      targetY = 0;
-    };
-
-    const update = () => {
-      animId = requestAnimationFrame(update);
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
-      parallaxEl.style.transform = `scale(1.05) translate3d(${currentX}px, ${currentY}px, 0) rotateY(${currentX * 0.15}deg) rotateX(${-currentY * 0.15}deg)`;
-    };
-
-    section.addEventListener('mousemove', onMouseMove, { passive: true });
-    section.addEventListener('mouseleave', onMouseLeave, { passive: true });
-    update();
-
-    return () => {
-      cancelAnimationFrame(animId);
-      section.removeEventListener('mousemove', onMouseMove);
-      section.removeEventListener('mouseleave', onMouseLeave);
-    };
   }, []);
 
   const { name, role, location } = hero;
@@ -134,7 +89,7 @@ export default function Hero({ started = false }: { started?: boolean }) {
         className="md:hidden absolute inset-0 z-0 pointer-events-none overflow-hidden"
         aria-hidden="true"
       >
-        {HERO_IMAGES.map((imgSrc, idx) => (
+        {HERO_MOBILE_IMAGES.map((imgSrc, idx) => (
           <img
             key={imgSrc}
             src={imgSrc}
@@ -156,41 +111,7 @@ export default function Hero({ started = false }: { started?: boolean }) {
         />
       </div>
 
-      {/* Desktop Interactive Translucent Image Backdrop (5s alternating slideshow with 3D mouse parallax) */}
-      <div
-        className="hidden md:block absolute inset-0 z-0 pointer-events-none overflow-hidden select-none"
-        aria-hidden="true"
-        style={{ perspective: 1200 }}
-      >
-        <div
-          ref={desktopImageParallaxRef}
-          className="w-full h-full relative will-change-transform"
-        >
-          {HERO_IMAGES.map((imgSrc, idx) => (
-            <img
-              key={imgSrc}
-              src={imgSrc}
-              alt=""
-              className={`absolute inset-0 w-full h-full object-cover object-[62%_20%] select-none pointer-events-none transition-opacity duration-1000 ease-in-out ${
-                started && activeImgIndex === idx
-                  ? 'opacity-50 [html[data-theme="light"]_&]:opacity-35'
-                  : 'opacity-0'
-              }`}
-              style={{
-                maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.95) 60%, rgba(0,0,0,0.2) 85%, transparent 98%)',
-                WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.95) 60%, rgba(0,0,0,0.2) 85%, transparent 98%)',
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Soft bottom vignette to ensure typography contrast */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[var(--bg-base)] via-[var(--bg-base)]/80 to-transparent"
-        />
-      </div>
-
-      {/* Desktop Interactive Animated Background Overlay */}
+      {/* Desktop Interactive Animated Background */}
       <div
         className="hidden md:block absolute inset-0 z-0 pointer-events-none overflow-hidden"
         aria-hidden="true"
