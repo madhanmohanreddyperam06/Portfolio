@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import hero from '../data/hero.json';
+import HeroInteractiveBackground from './HeroInteractiveBackground';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -108,6 +109,14 @@ export default function Hero({ started = false }: { started?: boolean }) {
         <div
           className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[var(--bg-base)] via-[var(--bg-base)]/80 to-transparent"
         />
+      </div>
+
+      {/* Desktop Interactive Animated Background */}
+      <div
+        className="hidden md:block absolute inset-0 z-0 pointer-events-none overflow-hidden"
+        aria-hidden="true"
+      >
+        <HeroInteractiveBackground sectionRef={sectionRef} started={started} />
       </div>
 
       <div className="hero-text-scrim hidden md:block" aria-hidden="true" />
