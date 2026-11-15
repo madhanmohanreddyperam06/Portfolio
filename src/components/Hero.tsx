@@ -185,7 +185,7 @@ export default function Hero({ started = false }: { started?: boolean }) {
                 data-text="MADHAN MOHAN REDDY PERAM"
               >
                 <span className="text-white [html[data-theme='light']_&]:text-[#0a0a0c]">MADHAN MOHAN REDDY</span>{' '}
-                <span className="text-[#DC143C] [html[data-theme='light']_&]:text-[#0a0a0c]">PERAM</span>
+                <span className="text-white [html[data-theme='light']_&]:text-[#0a0a0c]">PERAM</span>
               </span>
             </span>
           </h1>

@@ -146,7 +146,7 @@ export default function Nav() {
           <div className="hidden md:flex items-center gap-3 ml-auto">
             <button
               onClick={toggleTheme}
-              className="w-10 h-10 rounded-full flex items-center justify-center border border-[var(--border)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all cursor-pointer"
+              className="w-10 h-10 flex items-center justify-center border-0 border-transparent text-[var(--text-primary)] hover:border-transparent hover:text-[var(--text-primary)] hover:bg-transparent transition-all cursor-pointer"
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? (
@@ -163,7 +163,7 @@ export default function Nav() {
 
             <button
               onClick={() => setDesktopMenuOpen(!desktopMenuOpen)}
-              className="w-9 h-9 flex items-center justify-center text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+              className="w-9 h-9 flex items-center justify-center border-0 border-transparent text-[var(--text-primary)] hover:border-transparent hover:text-[var(--text-primary)] hover:bg-transparent transition-colors cursor-pointer"
               aria-label={desktopMenuOpen ? "Close menu" : "Open menu"}
               title={desktopMenuOpen ? "Close menu (ESC)" : "Navigation Menu"}
             >
@@ -188,7 +188,7 @@ export default function Nav() {
           <div className="md:hidden ml-auto flex items-center gap-1">
             <button
               onClick={toggleTheme}
-              className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--text-primary)] transition-colors"
+              className="w-9 h-9 flex items-center justify-center border-0 border-transparent text-[var(--text-primary)] hover:border-transparent hover:text-[var(--text-primary)] hover:bg-transparent transition-colors cursor-pointer"
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? (
@@ -203,7 +203,7 @@ export default function Nav() {
               )}
             </button>
             <button
-              className="w-9 h-9 flex items-center justify-center text-[var(--text-primary)]"
+              className="w-9 h-9 flex items-center justify-center border-0 border-transparent text-[var(--text-primary)] hover:border-transparent hover:text-[var(--text-primary)] hover:bg-transparent transition-colors cursor-pointer"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
             >
