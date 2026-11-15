@@ -198,6 +198,30 @@ h1, h2, h3, h4, h5, h6,
   }
 }
 
+/* ─── Hero Light Desktop Backdrop ─── */
+.hero-light-desktop-backdrop {
+  display: none;
+}
+@media (min-width: 768px) {
+  html[data-theme="light"] .hero-light-desktop-backdrop,
+  :root[data-theme="light"] .hero-light-desktop-backdrop {
+    display: block;
+  }
+}
+
+/* ─── Hero Dark Desktop Backdrop ─── */
+.hero-dark-desktop-backdrop {
+  display: none;
+}
+@media (min-width: 768px) {
+  html:not([data-theme="light"]) .hero-dark-desktop-backdrop,
+  html[data-theme="dark"] .hero-dark-desktop-backdrop,
+  :root:not([data-theme="light"]) .hero-dark-desktop-backdrop,
+  :root[data-theme="dark"] .hero-dark-desktop-backdrop {
+    display: block;
+  }
+}
+
 /* ─── CSS Particle Fallback ─── */
 .css-particle-fallback {
   position: absolute;
