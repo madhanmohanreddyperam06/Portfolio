@@ -81,29 +81,38 @@ export default function Hero({ started = false }: { started?: boolean }) {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[100dvh] flex flex-col justify-end pt-28 pb-16 md:pb-20 overflow-hidden"
+      className="relative min-h-[100dvh] flex flex-col justify-end pt-28 pb-10 md:pb-12 overflow-hidden"
     >
-      {/* Mobile Translucent Portrait Backdrop (5s alternating slideshow) */}
+      {/* Mobile Dark Theme Image Template Backdrop */}
       <div
-        className="md:hidden absolute inset-0 z-0 pointer-events-none overflow-hidden"
+        className="hero-dark-mobile-backdrop absolute inset-0 z-0 pointer-events-none overflow-hidden"
         aria-hidden="true"
       >
-        {HERO_MOBILE_IMAGES.map((imgSrc, idx) => (
-          <img
-            key={imgSrc}
-            src={imgSrc}
-            alt=""
-            className={`absolute inset-0 w-full h-full object-cover object-[50%_15%] select-none pointer-events-none transition-opacity duration-1000 ease-in-out ${
-              started && activeImgIndex === idx
-                ? 'opacity-55 [html[data-theme="light"]_&]:opacity-45'
-                : 'opacity-0'
-            }`}
-            style={{
-              maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.95) 55%, rgba(0,0,0,0.2) 80%, transparent 98%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.95) 55%, rgba(0,0,0,0.2) 80%, transparent 98%)',
-            }}
-          />
-        ))}
+        <img
+          src="/Mobile_Dark.png"
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+          className="w-full h-full object-cover object-center select-none pointer-events-none"
+        />
+        {/* Soft bottom vignette to ensure typography contrast */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[var(--bg-base)] via-[var(--bg-base)]/80 to-transparent"
+        />
+      </div>
+
+      {/* Mobile Light Theme Image Template Backdrop */}
+      <div
+        className="hero-light-mobile-backdrop absolute inset-0 z-0 pointer-events-none overflow-hidden"
+        aria-hidden="true"
+      >
+        <img
+          src="/Mobile_Light.png"
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+          className="w-full h-full object-cover object-center select-none pointer-events-none"
+        />
         {/* Soft bottom vignette to ensure typography contrast */}
         <div
           className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[var(--bg-base)] via-[var(--bg-base)]/80 to-transparent"
@@ -130,7 +139,7 @@ export default function Hero({ started = false }: { started?: boolean }) {
         aria-hidden="true"
       >
         <img
-          src="/Dark.jpg"
+          src="/Dark_Theme_Hero.png"
           alt=""
           loading="eager"
           fetchPriority="high"
@@ -142,7 +151,7 @@ export default function Hero({ started = false }: { started?: boolean }) {
 
       <div
         ref={contentRef}
-        className="container-layout w-full relative z-10 pb-8 md:pb-12"
+        className="container-layout w-full relative z-10 pb-4 md:pb-6"
       >
         {/* Upside: Role with thin line bar */}
         <div
@@ -151,10 +160,10 @@ export default function Hero({ started = false }: { started?: boolean }) {
           style={{ opacity: 0 }}
         >
           <span
-            className="inline-block h-[1px] w-7 sm:w-9 md:w-10 bg-[#DC143C] [html[data-theme='light']_&]:bg-[#0a0a0c] transition-colors duration-300 shrink-0"
+            className="inline-block h-[1px] w-7 sm:w-9 md:w-10 bg-white [html[data-theme='light']_&]:bg-[#0a0a0c] transition-colors duration-300 shrink-0"
             aria-hidden="true"
           />
-          <span className="text-[var(--accent)] text-[11px] md:text-[13px] font-bold uppercase tracking-[0.3em] whitespace-nowrap">
+          <span className="text-white [html[data-theme='light']_&]:text-[#0a0a0c] text-[11px] md:text-[13px] font-bold uppercase tracking-[0.3em] whitespace-nowrap">
             {role}
           </span>
         </div>
@@ -167,14 +176,14 @@ export default function Hero({ started = false }: { started?: boolean }) {
             className="font-display font-bold tracking-[-0.02em] leading-none whitespace-nowrap text-[length:clamp(2rem,5.5vw,5.5rem)] md:text-[length:clamp(1.25rem,2.6vw,2.85rem)]"
             style={{ opacity: 0 }}
           >
-            {/* Mobile view (untouched): Madhan DEV */}
+            {/* Mobile view: Madhan DEV */}
             <span className="md:hidden">
               <span
                 className={`glitch ${glitching ? 'is-glitching' : ''}`}
                 data-text="Madhan DEV"
               >
                 <span className="text-white [html[data-theme='light']_&]:text-[#0a0a0c]">Madhan</span>{' '}
-                <span className="text-[#DC143C] [html[data-theme='light']_&]:text-[#0a0a0c]">DEV</span>
+                <span className="text-white [html[data-theme='light']_&]:text-[#0a0a0c]">DEV</span>
               </span>
             </span>
 
@@ -202,7 +211,7 @@ export default function Hero({ started = false }: { started?: boolean }) {
                 e.preventDefault();
                 document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="font-display text-xs sm:text-sm md:text-base font-medium tracking-wide uppercase underline underline-offset-4 decoration-1 text-[var(--text-primary)] hover:text-[#DC143C] hover:decoration-[#DC143C] transition-colors duration-200 cursor-pointer whitespace-nowrap"
+              className="font-display text-xs sm:text-sm md:text-base font-medium tracking-wide uppercase underline underline-offset-4 decoration-1 text-white hover:text-white decoration-white hover:decoration-white transition-colors duration-200 cursor-pointer whitespace-nowrap"
             >
               LET'S TALK
             </a>
@@ -213,7 +222,7 @@ export default function Hero({ started = false }: { started?: boolean }) {
       {/* Scroll indicator */}
       <div
         ref={chevronRef}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--text-tertiary)] pointer-events-none"
+        className="absolute bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--text-tertiary)] pointer-events-none"
         aria-hidden="true"
       >
         <div className="w-[1px] h-10 bg-gradient-to-b from-transparent to-[var(--text-tertiary)]" />

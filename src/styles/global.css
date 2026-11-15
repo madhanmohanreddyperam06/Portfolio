@@ -222,6 +222,30 @@ h1, h2, h3, h4, h5, h6,
   }
 }
 
+/* ─── Hero Dark Mobile Backdrop ─── */
+.hero-dark-mobile-backdrop {
+  display: none;
+}
+@media (max-width: 767px) {
+  html:not([data-theme="light"]) .hero-dark-mobile-backdrop,
+  html[data-theme="dark"] .hero-dark-mobile-backdrop,
+  :root:not([data-theme="light"]) .hero-dark-mobile-backdrop,
+  :root[data-theme="dark"] .hero-dark-mobile-backdrop {
+    display: block;
+  }
+}
+
+/* ─── Hero Light Mobile Backdrop ─── */
+.hero-light-mobile-backdrop {
+  display: none;
+}
+@media (max-width: 767px) {
+  html[data-theme="light"] .hero-light-mobile-backdrop,
+  :root[data-theme="light"] .hero-light-mobile-backdrop {
+    display: block;
+  }
+}
+
 /* ─── CSS Particle Fallback ─── */
 .css-particle-fallback {
   position: absolute;
