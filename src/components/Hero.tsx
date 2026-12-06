@@ -133,7 +133,7 @@ export default function Hero({ started = false }: { started?: boolean }) {
         />
         {/* Soft bottom vignette to ensure typography contrast */}
         <div
-          className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[var(--bg-base)] via-[var(--bg-base)]/85 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[var(--bg-base)] via-[var(--bg-base)]/80 to-transparent"
         />
       </div>
 
