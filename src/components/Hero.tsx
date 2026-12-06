@@ -107,7 +107,7 @@ export default function Hero({ started = false }: { started?: boolean }) {
         aria-hidden="true"
       >
         <img
-          src="/Mobile_Light.png"
+          src="/Light_Theme_Hero_Mobile.png"
           alt=""
           loading="eager"
           fetchPriority="high"
@@ -121,16 +121,19 @@ export default function Hero({ started = false }: { started?: boolean }) {
 
       {/* Desktop Light Theme Image Template Backdrop (fits entire screen in desktop view) */}
       <div
-        className="hero-light-desktop-backdrop absolute inset-0 z-0 pointer-events-none overflow-hidden bg-white"
+        className="hero-light-desktop-backdrop absolute inset-0 z-0 pointer-events-none overflow-hidden"
         aria-hidden="true"
       >
         <img
-          src="/image%20copy.png"
+          src="/Light_Theme_Hero.png"
           alt=""
           loading="eager"
           fetchPriority="high"
-          style={{ objectPosition: '68% center' }}
-          className="w-full h-full object-contain select-none pointer-events-none translate-x-6 md:translate-x-10 lg:translate-x-14 translate-y-2 md:translate-y-3"
+          className="w-full h-full object-cover object-bottom select-none pointer-events-none"
+        />
+        {/* Soft bottom vignette to ensure typography contrast */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[var(--bg-base)] via-[var(--bg-base)]/85 to-transparent"
         />
       </div>
 
